@@ -8,6 +8,7 @@ Seul le format WebP est gardé (le plus compatible), à la plus grande largeur.
     python3 outils/apercu-autonome.py   ->  apercu/version-a-soleil.html, etc.
 """
 import base64
+import json
 import mimetypes
 import re
 from pathlib import Path
@@ -66,6 +67,27 @@ def autonome(version: str) -> str:
         return f'{m.group(1)}="{data_uri(p)}"' if p.exists() else m.group(0)
     html = re.sub(r'(src)="([^"]+\.(?:webp|png|jpg|svg))"', src, html)
     html = re.sub(r'(href)="([^"]+\.(?:ico|png))"', src, html)
+
+    # 2 bis. données JSON des compositions (version B) : leurs photos sont insérées par le script.
+    # Chaque image n'est intégrée qu'une fois, dans un dictionnaire, puis substituée avant app.js.
+    m = re.search(r'(<script type="application/json" id="compos-data">)(.*?)(</script>)', html, re.S)
+    if m:
+        donnees = json.loads(m.group(2))
+        images = {}
+        for compo in donnees:
+            for j in compo.get("joueurs", []):
+                img = j.get("img")
+                if img:
+                    url = plus_grand(img["webp"])
+                    images[url] = data_uri(resoudre(url))
+                    img.update(avif="", webp=url, src=url)
+        texte = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")
+        html = html[:m.start(2)] + texte + html[m.end(2):]
+        dico = json.dumps(images).replace("</", "<\\/")
+        substitution = ('<script>(function(){var M=' + dico + ';var el=document.getElementById("compos-data");'
+                        'var t=el.textContent;for(var k in M)t=t.split(k).join(M[k]);el.textContent=t;})();</script>\n')
+        html = html.replace('<script src="../assets/js/commun.js"', substitution + '<script src="../assets/js/commun.js"', 1)
+        html = re.sub(r'<source type="image/avif" srcset=""[^>]*>', "", html)
 
     # 3. CSS intégré (polices et images en data URI)
     def css(m):

@@ -130,7 +130,7 @@ button{font:inherit}
 .cats{position:sticky;top:0;z-index:20;background:rgba(38,18,10,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,241,214,.12)}
 .cats ul{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.6rem var(--pad);max-width:var(--max);margin:0 auto;scroll-padding-inline:var(--pad)}
 .cats ul::-webkit-scrollbar{display:none}
-.cats a{display:inline-flex;align-items:center;min-height:40px;padding:.4rem .95rem;border-radius:999px;border:1.5px solid rgba(255,241,214,.28);text-decoration:none;font:700 .98rem/1 var(--titre);font-stretch:88%;white-space:nowrap;color:var(--creme)}
+.cats a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .95rem;border-radius:999px;border:1.5px solid rgba(255,241,214,.28);text-decoration:none;font:700 .98rem/1 var(--titre);font-stretch:88%;white-space:nowrap;color:var(--creme)}
 .cats a[aria-current="true"]{background:var(--jaune);border-color:var(--jaune);color:var(--sol)}
 
 .cat{max-width:var(--max);margin:0 auto;padding:3.2rem var(--pad) 0;position:relative}

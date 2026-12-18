@@ -9,7 +9,7 @@ Trois versions complètes, avec la même carte, les mêmes prix et les mêmes in
 | B · La compo du jour | `site/compo/` | Un match de nuit : les plats sont alignés sur le terrain, les prix sont des numéros de maillot, le statut s'affiche comme un score en direct (« 2e mi-temps · jusqu'à 22h30 »), la carte est une feuille de match. |
 | C · La borne chromée | `site/borne/` | Le site devient une borne de commande en chrome, assortie aux lettres chromées du logo : voyant d'ouverture, écran à points lumineux qui fait défiler les plats, grand bouton rouge pour appeler. |
 
-Page de choix : `site/index.html`. Aperçus à ouvrir directement (un seul fichier, sans serveur) : `apercu/version-a-soleil.html`, `apercu/version-b-compo.html`, `apercu/version-c-borne.html`. Captures d'écran : `apercu/captures/`.
+Page de choix : `site/index.html`. Aperçus à ouvrir directement (un seul fichier, sans serveur) : `apercu/version-a-soleil.html`, `apercu/version-b-compo.html`, `apercu/version-c-borne.html`. Captures d'écran : `apercu/captures/`. Les choix de design, expliqués un par un pour la présentation au restaurant : `DESIGN.md`.
 
 ## Voir les sites
 
@@ -71,6 +71,8 @@ python3 outils/construire.py
 ```
 
 Les 3 versions sont régénérées, ainsi que `site/assets/js/commun.js` (horaires utilisés par le statut ouvert/fermé).
+
+Aperçus autonomes : `python3 outils/apercu-autonome.py` (à relancer après chaque construction). Version figée pour Figma : `node outils/figer-pour-figma.js` (Playwright requis).
 
 Photos : `python3 outils/optimiser-detoures.py` produit les versions AVIF et WebP des photos détourées de `sources/detoures/` (déposez-y un PNG transparent pour ajouter un plat). Les détourages viennent d'Adobe (Photoshop) et de rembg ; les pizzas sont découpées en disque.
 
