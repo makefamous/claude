@@ -1,0 +1,72 @@
+{# Macros partagées par les 3 versions #}
+
+{% macro tete(titre, description, polices, theme) %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ titre }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="theme-color" content="{{ theme }}">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="{{ titre }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+{% for p in polices %}
+<link rel="preload" href="../assets/fonts/{{ p }}.woff2" as="font" type="font/woff2" crossorigin>
+{% endfor %}
+<link rel="stylesheet" href="style.css">
+{% endmacro %}
+
+{% macro polices_css(liste) %}
+{% for nom, fichier, axes in liste %}
+@font-face{font-family:"{{ nom }}";src:url(../assets/fonts/{{ fichier }}.woff2) format("woff2");font-weight:{{ axes.wght }};{% if axes.wdth %}font-stretch:{{ axes.wdth }};{% endif %}font-display:swap}
+{% endfor %}
+{% endmacro %}
+
+{# Photo détourée : <picture> AVIF + WebP, dimensions réelles pour éviter les sauts #}
+{% macro plat(nom, sizes, cls="", alt="", prio=false) %}
+{% set t = tailles[nom] %}
+{% set lg = t.largeurs %}
+{% set h = (t.h * lg[-1] / t.w) | round | int %}
+<picture class="{{ cls }}">
+<source type="image/avif" srcset="{% for w in lg %}../assets/cut/{{ nom }}-{{ w }}.avif {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="{{ sizes }}">
+<img src="../assets/cut/{{ nom }}-{{ lg[0] }}.webp" srcset="{% for w in lg %}../assets/cut/{{ nom }}-{{ w }}.webp {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="{{ sizes }}" width="{{ lg[-1] }}" height="{{ h }}" alt="{{ alt }}" {% if prio %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+</picture>
+{% endmacro %}
+
+{% macro logo(cls="logo-img", prio=true) %}
+<picture class="{{ cls }}">
+<source type="image/avif" srcset="../assets/logo-160.avif 160w, ../assets/logo-320.avif 320w" sizes="(min-width: 900px) 150px, 112px">
+<img src="../assets/logo-160.webp" srcset="../assets/logo-160.webp 160w, ../assets/logo-320.webp 320w" sizes="(min-width: 900px) 150px, 112px" width="320" height="241" alt="Rayon de Soleil" {% if prio %}fetchpriority="high"{% endif %}>
+</picture>
+{% endmacro %}
+
+{# Prix : [["Simple","7,50"],["Maxi","11,50"]] #}
+{% macro prix(liste, cls="px") %}
+{% for lab, p in liste %}<span class="{{ cls }}">{% if lab %}<small>{{ lab }}</small> {% endif %}<b>{{ p | euros }}</b></span>{% endfor %}
+{% endmacro %}
+
+{# Repère « à confirmer » visible, masqué avec ?propre dans l'adresse #}
+{% macro ac(note) %}{% if note %}<span class="ac" role="note"><b>À confirmer</b> {{ note }}</span>{% endif %}{% endmacro %}
+
+{% macro lien_tel(cls, texte="Appeler") %}<a class="{{ cls }}" href="{{ r.tel_lien }}">{{ texte }}</a>{% endmacro %}
+
+{% macro ext(href, cls, texte, label="") %}<a class="{{ cls }}" href="{{ href }}" target="_blank" rel="noopener"{% if label %} aria-label="{{ label }}"{% endif %}>{{ texte }}</a>{% endmacro %}
+
+{% macro faq_liste(cls="faq") %}
+<div class="{{ cls }}">
+{% for q, rep, cle in d.faq %}
+<details>
+<summary>{{ q }}</summary>
+<div class="rep"><p>{{ rep }}</p>{% if cle == "tacos_sauce" %}{{ ac(notes.tacos_sauce) }}{% elif cle == "tailles_ac" %}{{ ac(notes.tailles_ac) }}{% elif cle == "paiement_ac" %}{{ ac(notes.paiement_ac) }}{% elif cle == "viandes_ac" %}{{ ac(notes.viandes_ac) }}{% endif %}</div>
+</details>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro avis_placeholder() %}
+<span class="ac ac-bloc" role="note"><b>À fournir</b> 3 à 5 avis Google copiés mot pour mot (prénom, date, accord de l'auteur). Les avis « reformulés » de l'ancien site ne sont pas repris.</span>
+{% endmacro %}
+
+{% macro mentions_lien() %}<a href="mentions-legales.html">Mentions légales</a>{% endmacro %}

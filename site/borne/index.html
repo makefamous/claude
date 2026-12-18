@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rayon de Soleil · La borne : tacos, pizzas &amp; burgers halal à Montluel</title>
+<meta name="description" content="Fast-food halal au 165 Grande Rue à Montluel : tacos dès 7,50 €, pizzas, burgers dès 4,50 €, plats orientaux sur commande. Sur place, à emporter ou en livraison Uber Eats et Deliveroo.">
+<meta name="theme-color" content="#16181C">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Rayon de Soleil · La borne : tacos, pizzas &amp; burgers halal à Montluel">
+<meta property="og:description" content="Fast-food halal au 165 Grande Rue à Montluel : tacos dès 7,50 €, pizzas, burgers dès 4,50 €, plats orientaux sur commande. Sur place, à emporter ou en livraison Uber Eats et Deliveroo.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FastFoodRestaurant",
+ "name": "Rayon de Soleil",
+ "description": "Fast-food halal à Montluel : tacos, pizzas, burgers, sandwichs, salades et plats orientaux sur commande.",
+ "telephone": "+33 9 84 52 56 67",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "165 Grande Rue",
+  "postalCode": "01120",
+  "addressLocality": "Montluel",
+  "addressRegion": "Ain",
+  "addressCountry": "FR"
+ },
+ "servesCuisine": [
+  "Tacos",
+  "Pizzas",
+  "Burgers",
+  "Halal",
+  "Cuisine orientale"
+ ],
+ "acceptsReservations": false,
+ "paymentAccepted": "Carte bancaire, espèces",
+ "hasMenu": "#carte",
+ "sameAs": [
+  "https://www.instagram.com/rayondesoleil01120/"
+ ],
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Tuesday",
+   "opens": "11:00",
+   "closes": "14:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Tuesday",
+   "opens": "18:00",
+   "closes": "22:30"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Wednesday",
+   "opens": "11:00",
+   "closes": "14:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Wednesday",
+   "opens": "18:00",
+   "closes": "22:30"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Thursday",
+   "opens": "11:00",
+   "closes": "14:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Thursday",
+   "opens": "18:00",
+   "closes": "22:30"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Friday",
+   "opens": "11:00",
+   "closes": "14:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Friday",
+   "opens": "18:00",
+   "closes": "22:30"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Saturday",
+   "opens": "11:00",
+   "closes": "14:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Saturday",
+   "opens": "18:00",
+   "closes": "22:30"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Sunday",
+   "opens": "18:00",
+   "closes": "22:00"
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="evitement" href="#carte">Aller à la carte</a>
+
+<div class="borne" id="haut">
+  <header class="fronton">
+    <a class="fronton-logo" href="#haut" aria-label="Rayon de Soleil, haut de page"><picture class="logo-img">
+<source type="image/avif" srcset="../assets/logo-160.avif 160w, ../assets/logo-320.avif 320w" sizes="(min-width: 900px) 150px, 112px">
+<img src="../assets/logo-160.webp" srcset="../assets/logo-160.webp 160w, ../assets/logo-320.webp 320w" sizes="(min-width: 900px) 150px, 112px" width="320" height="241" alt="Rayon de Soleil" fetchpriority="high">
+</picture>
+</a>
+    <nav class="fronton-nav" aria-label="Sections"><a href="#carte">Carte</a><a href="#infos">Horaires</a><a href="#faq">Questions</a></nav>
+  </header>
+
+  <div class="voyants" aria-live="polite">
+    <span class="lampe" id="lampe" aria-hidden="true"></span>
+    <p class="lcd-statut"><b id="statut-titre">Ouvert</b> <span id="statut-detail">mar.–sam. 11h–14h · 18h–22h30</span></p>
+  </div>
+
+  <h1 class="h1-borne">Tacos, pizzas &amp; burgers halal <span>165 Grande Rue, Montluel</span></h1>
+
+  <section class="ecran-zone" aria-labelledby="vitrine-titre">
+    <h2 class="sr" id="vitrine-titre">À l'affiche</h2>
+    <div class="ecran" id="ecran" role="group" aria-roledescription="carrousel" aria-label="Plats à l'affiche">
+      <div class="ecran-vitre" aria-hidden="true"></div>
+      <ul class="vitrine" id="vitrine">
+        <li class="v actif" role="group" aria-roledescription="plat" aria-label="1 sur 13"  data-cat="tacos">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/tacos-280.avif 280w, ../assets/cut/tacos-543.avif 543w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/tacos-280.webp" srcset="../assets/cut/tacos-280.webp 280w, ../assets/cut/tacos-543.webp 543w" sizes="(min-width: 900px) 420px, 70vw" width="543" height="411" alt="Tacos" fetchpriority="high" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Tacos</span> <span class="v-prix">dès 7,50&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="2 sur 13" aria-hidden="true" data-cat="burgers">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/burger-280.avif 280w, ../assets/cut/burger-560.avif 560w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/burger-280.webp" srcset="../assets/cut/burger-280.webp 280w, ../assets/cut/burger-560.webp 560w" sizes="(min-width: 900px) 420px, 70vw" width="560" height="540" alt="Burger" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Burger</span> <span class="v-prix">dès 4,50&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="3 sur 13" aria-hidden="true" data-cat="pizzas">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/pz_royale-280.avif 280w, ../assets/cut/pz_royale-560.avif 560w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/pz_royale-280.webp" srcset="../assets/cut/pz_royale-280.webp 280w, ../assets/cut/pz_royale-560.webp 560w" sizes="(min-width: 900px) 420px, 70vw" width="560" height="560" alt="Pizza Royale" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Pizza Royale</span> <span class="v-prix">dès 10,50&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="4 sur 13" aria-hidden="true" data-cat="burgers">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/chicken-280.avif 280w, ../assets/cut/chicken-353.avif 353w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/chicken-280.webp" srcset="../assets/cut/chicken-280.webp 280w, ../assets/cut/chicken-353.webp 353w" sizes="(min-width: 900px) 420px, 70vw" width="353" height="278" alt="Chicken" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Chicken</span> <span class="v-prix">5&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="5 sur 13" aria-hidden="true" data-cat="tacos">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/galette-280.avif 280w, ../assets/cut/galette-481.avif 481w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/galette-280.webp" srcset="../assets/cut/galette-280.webp 280w, ../assets/cut/galette-481.webp 481w" sizes="(min-width: 900px) 420px, 70vw" width="481" height="526" alt="Galette" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Galette</span> <span class="v-prix">8&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="6 sur 13" aria-hidden="true" data-cat="burgers">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/sn_tenders-280.avif 280w, ../assets/cut/sn_tenders-449.avif 449w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/sn_tenders-280.webp" srcset="../assets/cut/sn_tenders-280.webp 280w, ../assets/cut/sn_tenders-449.webp 449w" sizes="(min-width: 900px) 420px, 70vw" width="449" height="367" alt="Tenders ×3" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Tenders ×3</span> <span class="v-prix">4,50&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="7 sur 13" aria-hidden="true" data-cat="burgers">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/sn_rings-280.avif 280w, ../assets/cut/sn_rings-532.avif 532w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/sn_rings-280.webp" srcset="../assets/cut/sn_rings-280.webp 280w, ../assets/cut/sn_rings-532.webp 532w" sizes="(min-width: 900px) 420px, 70vw" width="532" height="541" alt="Onion rings ×4" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Onion rings ×4</span> <span class="v-prix">4,50&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="8 sur 13" aria-hidden="true" data-cat="burgers">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/frites-280.avif 280w, ../assets/cut/frites-507.avif 507w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/frites-280.webp" srcset="../assets/cut/frites-280.webp 280w, ../assets/cut/frites-507.webp 507w" sizes="(min-width: 900px) 420px, 70vw" width="507" height="435" alt="Frites maison" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Frites maison</span> <span class="v-prix">dès 3&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="9 sur 13" aria-hidden="true" data-cat="burgers">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/crunch-280.avif 280w, ../assets/cut/crunch-507.avif 507w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/crunch-280.webp" srcset="../assets/cut/crunch-280.webp 280w, ../assets/cut/crunch-507.webp 507w" sizes="(min-width: 900px) 420px, 70vw" width="507" height="689" alt="Crunch Box" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Crunch Box</span> <span class="v-prix">12,50&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="10 sur 13" aria-hidden="true" data-cat="salades">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/salade-280.avif 280w, ../assets/cut/salade-434.avif 434w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/salade-280.webp" srcset="../assets/cut/salade-280.webp 280w, ../assets/cut/salade-434.webp 434w" sizes="(min-width: 900px) 420px, 70vw" width="434" height="317" alt="Salade Niçoise" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Salade Niçoise</span> <span class="v-prix">7,50&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="11 sur 13" aria-hidden="true" data-cat="orientaux">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/couscous-280.avif 280w, ../assets/cut/couscous-560.avif 560w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/couscous-280.webp" srcset="../assets/cut/couscous-280.webp 280w, ../assets/cut/couscous-560.webp 560w" sizes="(min-width: 900px) 420px, 70vw" width="560" height="479" alt="Couscous" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Couscous</span> <span class="v-prix">15&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="12 sur 13" aria-hidden="true" data-cat="menus">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/kids-280.avif 280w, ../assets/cut/kids-560.avif 560w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/kids-280.webp" srcset="../assets/cut/kids-280.webp 280w, ../assets/cut/kids-560.webp 560w" sizes="(min-width: 900px) 420px, 70vw" width="560" height="309" alt="Menu Kids" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Menu Kids</span> <span class="v-prix">7&nbsp;€</span></p>
+        </li>
+        <li class="v" role="group" aria-roledescription="plat" aria-label="13 sur 13" aria-hidden="true" data-cat="desserts">
+          <picture class="v-img">
+<source type="image/avif" srcset="../assets/cut/tarte-280.avif 280w, ../assets/cut/tarte-514.avif 514w" sizes="(min-width: 900px) 420px, 70vw">
+<img src="../assets/cut/tarte-280.webp" srcset="../assets/cut/tarte-280.webp 280w, ../assets/cut/tarte-514.webp 514w" sizes="(min-width: 900px) 420px, 70vw" width="514" height="343" alt="Tarte" loading="lazy" decoding="async">
+</picture>
+
+          <p class="v-txt"><span class="v-nom">Tarte</span> <span class="v-prix">3,50&nbsp;€</span></p>
+        </li>
+      </ul>
+      <button type="button" class="fleche fleche-g" id="prec" aria-label="Plat précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+      <button type="button" class="fleche fleche-d" id="suiv" aria-label="Plat suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" class="lecture" id="lecture" aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-lire" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="sr" id="lecture-txt">Arrêter le défilement</span></button>
+      <p class="compteur" aria-hidden="true"><span id="cpt">01</span>/13</p>
+    </div>
+  </section>
+
+  <div class="clavier">
+    <a class="touche touche-ue" href="https://www.ubereats.com/fr/store/rayon-de-soleil/W04fgz4BWV-YGe-6XomtNg" target="_blank" rel="noopener" aria-label="Commander sur Uber Eats (nouvel onglet)"><span>Uber</span><span>Eats</span></a>
+    <a class="touche-appel" href="tel:+33984525667"><span class="ta-int"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ta-l1">Appeler</span><span class="ta-l2">pour emporter</span><span class="ta-num">09 84 52 56 67</span></span></a>
+    <a class="touche touche-dv" href="https://deliveroo.fr/fr/menu/lyon/lyon-montluel/rayon-de-soleil" target="_blank" rel="noopener" aria-label="Commander sur Deliveroo (nouvel onglet)"><span>Deliveroo</span></a>
+  </div>
+</div>
+
+<main>
+<section class="carte" id="carte" aria-labelledby="carte-titre">
+  <h2 id="carte-titre" class="plaque-titre">La carte</h2>
+  <p class="carte-intro">Tout est halal. Frites et pain maison. Touchez une catégorie.</p>
+  <nav class="touches-cats" aria-label="Catégories de la carte">
+    <ul><li><a class="tc" href="#tacos"><span>Tacos</span></a></li><li><a class="tc" href="#pizzas"><span>Pizzas</span></a></li><li><a class="tc" href="#burgers"><span>Burgers</span></a></li><li><a class="tc" href="#salades"><span>Salades</span></a></li><li><a class="tc" href="#orientaux"><span>Orientaux</span></a></li><li><a class="tc" href="#menus"><span>Menus</span></a></li><li><a class="tc" href="#desserts"><span>Desserts</span></a></li></ul>
+  </nav>
+
+  <section class="module" id="tacos" aria-labelledby="t-tacos">
+    <h3 id="t-tacos" class="module-titre"><span>Tacos &amp; co</span></h3>
+    <p class="module-accroche">Une viande, des crudités, une sauce : choisissez le format.</p>
+    <div class="lcd">
+      <ul class="lcd-lignes">
+<li><span class="ll-nom">Tacos<small>1 viande au choix, crudités, sauce fromagère</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span><small>Simple</small> 7,50 €</span><span><small>Maxi</small> 11,50 €</span></span><span class="ac" role="note"><b>À confirmer</b> Sauce du tacos : la fiche dit « sauce fromagère », l&#39;ancienne FAQ dit « la sauce de votre choix ». Le restaurant doit trancher.</span></li><li><span class="ll-nom">Galette<small>1 viande au choix, crudités, sauce au choix</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>8 €</span></span></li><li><span class="ll-nom">Roulé<small>1 viande au choix, crudités, sauce au choix</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>11,50 €</span></span></li><li><span class="ll-nom">Sandwich<small>1 viande au choix, crudités, sauce au choix, dans un pain maison</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>8 €</span></span></li>      </ul>
+    </div>
+    <div class="panneau-voyants">
+      <h4>1 viande au choix</h4>
+      <ul class="leds"><li>Steak</li><li>Escalope</li><li>Cordon bleu</li><li>Marinée</li><li>Kebab</li><li>Tenders</li><li>Nuggets</li><li>Merguez</li></ul>
+      <span class="ac" role="note"><b>À confirmer</b> Origine halal de chaque viande : le site indique « cuisine halal » sans détail par produit.</span>
+      <h4>Suppléments <b>+1,50 €</b></h4>
+      <ul class="leds leds-ambre"><li>Reblochon</li><li>Raclette</li><li>Cheddar</li><li>Boursin</li><li>Chèvre</li><li>Mozza</li><li>Qui rit</li><li>Chakchouka</li><li>Œuf</li><li>Jambon</li></ul>
+      <span class="ac" role="note"><b>À confirmer</b> « Jambon » dans une carte halal : préciser la viande (dinde ? bœuf ?).</span>
+    </div>
+    <ul class="options"><li><b>+3,50 €</b><span><strong>Viande en plus</strong> sur un tacos, une galette, un roulé ou un sandwich</span></li><li><b>+3 €</b><span><strong>En menu</strong> avec frites et boisson</span></li></ul>
+    <span class="ac" role="note"><b>À confirmer</b> Liste des sauces : non communiquée, à fournir.</span>
+  </section>
+
+  <section class="module" id="pizzas" aria-labelledby="t-pizzas">
+    <h3 id="t-pizzas" class="module-titre"><span>Pizzas</span></h3>
+    <p class="module-accroche">24 recettes, base tomate ou base crème. Le prix dépend de la taille, pas de la recette.</p>
+    <div class="selecteur">
+      <div class="sel-touches" role="radiogroup" aria-label="Taille de la pizza">
+<button type="button" role="radio" class="st" aria-checked="true" tabindex="0" data-prix="10,50" data-taille="33 cm">33 cm</button><button type="button" role="radio" class="st" aria-checked="false" tabindex="-1" data-prix="16" data-taille="40 cm">40 cm</button><button type="button" role="radio" class="st" aria-checked="false" tabindex="-1" data-prix="21" data-taille="50 cm">50 cm</button>      </div>
+      <p class="sel-ecran" aria-live="polite"><span class="sel-taille" id="sel-taille">33 cm</span><span class="sel-px"><span class="sel-prix" id="sel-prix">10,50</span><span class="sel-euro">€</span></span><small>toutes les recettes</small></p>
+    </div>
+    <span class="ac" role="note"><b>À confirmer</b> Le brief parle de pizzas 33 et 50 cm ; le site actuel affiche aussi une 40 cm à 16 €. À confirmer.</span>
+    <div class="bases">
+      <div class="lcd">
+        <h4 class="lcd-titre">Base tomate <small>14 recettes</small></h4>
+        <ul class="lcd-lignes lcd-pizzas"><li><span class="ll-nom">Margherita<small>Mozza, olives</small></span></li><li><span class="ll-nom">Fruits de mer<small>Mozza, fruits de mer</small></span></li><li><span class="ll-nom">4 fromages<small>Mozza, chèvre, roquefort, emmental</small></span></li><li><span class="ll-nom">Végétarienne<small>Mozza, poivrons, oignons, champignons, tomate</small></span></li><li><span class="ll-nom">L&#39;Orientale<small>Mozza, merguez, poivrons, œuf</small></span></li><li><span class="ll-nom">Saumon<small>Mozza, saumon</small></span></li><li><span class="ll-nom">Thon<small>Mozza, thon, oignons, olives</small></span></li><li><span class="ll-nom">Napolitaine<small>Mozza, anchois, câpres, olives</small></span></li><li><span class="ll-nom">Kebab<small>Mozza, kebab, oignons, olives</small></span></li><li><span class="ll-nom">Chorizo<small>Mozza, chorizo, poivrons, olives</small></span></li><li><span class="ll-nom">Campione<small>Mozza, viande hachée, poivrons, olives</small></span></li><li><span class="ll-nom">Fabuleuse<small>Mozza, viande hachée, chorizo, bacon</small></span></li><li><span class="ll-nom">Royale<small>Mozza, champignons frais, jambon, oignons, olives</small></span></li><li><span class="ll-nom">Moussaka<small>Mozza, viande hachée, chèvre, oignons, aubergines</small></span></li></ul>
+      </div>
+      <div class="lcd">
+        <h4 class="lcd-titre">Base crème <small>10 recettes</small></h4>
+        <ul class="lcd-lignes lcd-pizzas"><li><span class="ll-nom">Boisée<small>Mozza, poulet, poivrons, sauce fromagère</small></span></li><li><span class="ll-nom">4 fromages<small>Mozza, emmental, chèvre, bleu</small></span></li><li><span class="ll-nom">Savoyarde<small>Mozza, jambon, pomme de terre, oignons</small></span></li><li><span class="ll-nom">Chèvre-miel<small>Mozza, chèvre, miel</small></span></li><li><span class="ll-nom">Indienne<small>Mozza, poulet mariné, poivrons, curry</small></span></li><li><span class="ll-nom">Tartiflette<small>Mozza, pomme de terre, lardons, oignons, reblochon</small></span></li><li><span class="ll-nom">Forestière<small>Mozza, poulet, champignons frais, sauce fromagère</small></span></li><li><span class="ll-nom">Saumon<small>Mozza, saumon</small></span></li><li><span class="ll-nom">Kebab<small>Mozza, kebab, oignons, olives</small></span></li><li><span class="ll-nom">Raclette<small>Mozza, jambon, pomme de terre, raclette</small></span></li></ul>
+      </div>
+    </div>
+    <span class="ac" role="note"><b>À confirmer</b> Jambon, lardons, bacon, chorizo : préciser la viande utilisée (carte halal).</span>
+  </section>
+
+  <section class="module" id="burgers" aria-labelledby="t-burgers">
+    <h3 id="t-burgers" class="module-titre"><span>Burgers &amp; snacks</span></h3>
+    <p class="module-accroche">Des burgers dès 4,50 €, et de quoi partager.</p>
+    <ul class="casiers">
+<li><picture class="c-img">
+<source type="image/avif" srcset="../assets/cut/burger-280.avif 280w, ../assets/cut/burger-560.avif 560w" sizes="(min-width: 900px) 200px, 40vw">
+<img src="../assets/cut/burger-280.webp" srcset="../assets/cut/burger-280.webp 280w, ../assets/cut/burger-560.webp 560w" sizes="(min-width: 900px) 200px, 40vw" width="560" height="540" alt="Burger" loading="lazy" decoding="async">
+</picture>
+<p><span>Burger</span><b>4,50 €</b></p></li><li><picture class="c-img">
+<source type="image/avif" srcset="../assets/cut/maxi-280.avif 280w, ../assets/cut/maxi-501.avif 501w" sizes="(min-width: 900px) 200px, 40vw">
+<img src="../assets/cut/maxi-280.webp" srcset="../assets/cut/maxi-280.webp 280w, ../assets/cut/maxi-501.webp 501w" sizes="(min-width: 900px) 200px, 40vw" width="501" height="288" alt="Maxi Burger" loading="lazy" decoding="async">
+</picture>
+<p><span>Maxi Burger</span><b>7 €</b></p></li><li><picture class="c-img">
+<source type="image/avif" srcset="../assets/cut/chicken-280.avif 280w, ../assets/cut/chicken-353.avif 353w" sizes="(min-width: 900px) 200px, 40vw">
+<img src="../assets/cut/chicken-280.webp" srcset="../assets/cut/chicken-280.webp 280w, ../assets/cut/chicken-353.webp 353w" sizes="(min-width: 900px) 200px, 40vw" width="353" height="278" alt="Chicken" loading="lazy" decoding="async">
+</picture>
+<p><span>Chicken</span><b>5 €</b></p></li><li><picture class="c-img">
+<source type="image/avif" srcset="../assets/cut/fish-280.avif 280w, ../assets/cut/fish-560.avif 560w" sizes="(min-width: 900px) 200px, 40vw">
+<img src="../assets/cut/fish-280.webp" srcset="../assets/cut/fish-280.webp 280w, ../assets/cut/fish-560.webp 560w" sizes="(min-width: 900px) 200px, 40vw" width="560" height="336" alt="Fish" loading="lazy" decoding="async">
+</picture>
+<p><span>Fish</span><b>5 €</b></p></li>    </ul>
+    <span class="ac" role="note"><b>À confirmer</b> Composition des burgers : non communiquée, à fournir.</span>
+    <div class="lcd">
+      <h4 class="lcd-titre">Snacks &amp; frites maison</h4>
+      <ul class="lcd-lignes">
+<li><span class="ll-nom">Nuggets <span class="qte">×6</span></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>4,50 €</span></span></li><li><span class="ll-nom">Bouchées <span class="qte">×4</span></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>3,50 €</span></span></li><li><span class="ll-nom">Tenders <span class="qte">×3</span></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>4,50 €</span></span></li><li><span class="ll-nom">Onion rings <span class="qte">×4</span></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>4,50 €</span></span></li><li><span class="ll-nom">Frites maison <span class="qte"></span></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span><small>Petite</small> 3 €</span><span><small>Grande</small> 4 €</span></span></li>        <li class="ll-fort"><span class="ll-nom">Crunch Box · à partager<small>4 nuggets, 4 bouchées, 3 tenders, 4 onion rings</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>12,50 €</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="module" id="salades" aria-labelledby="t-salades">
+    <h3 id="t-salades" class="module-titre"><span>Salades &amp; assiette</span></h3>
+    <p class="module-accroche">Une salade à 7,50 €, ou l&#39;assiette complète avec la viande de votre choix.</p>
+    <div class="lcd">
+      <ul class="lcd-lignes">
+<li><span class="ll-nom">Niçoise<small>Salade, tomate, thon, olives, anchois</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>7,50 €</span></span></li><li><span class="ll-nom">Soleil<small>Salade, tomate, olives, maïs, mozza</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>7,50 €</span></span></li><li><span class="ll-nom">L&#39;assiette<small>1 viande au choix, 1 sauce, salade, tomate, oignons, olives, maïs, mozza, oignons crispy, huile d&#39;olive</small></span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>15,50 €</span></span><span class="ac" role="note"><b>À confirmer</b> La photo de l&#39;assiette montre des frites, la description n&#39;en parle pas : à confirmer.</span></li>      </ul>
+    </div>
+  </section>
+
+  <section class="module module-orient" id="orientaux" aria-labelledby="t-orientaux">
+    <h3 id="t-orientaux" class="module-titre"><span>Plats orientaux</span></h3>
+    <div class="alerte">
+      <p class="alerte-txt"><b>Sur commande</b><b>2 plats minimum</b><b>Par téléphone</b></p>
+      <picture class="alerte-img">
+<source type="image/avif" srcset="../assets/cut/couscous-280.avif 280w, ../assets/cut/couscous-560.avif 560w" sizes="(min-width: 900px) 300px, 50vw">
+<img src="../assets/cut/couscous-280.webp" srcset="../assets/cut/couscous-280.webp 280w, ../assets/cut/couscous-560.webp 560w" sizes="(min-width: 900px) 300px, 50vw" width="560" height="479" alt="Couscous aux légumes" loading="lazy" decoding="async">
+</picture>
+
+    </div>
+    <div class="lcd">
+      <ul class="lcd-lignes">
+<li><span class="ll-nom">Tajine petit pois</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>15 €</span></span></li><li><span class="ll-nom">Tajine mhamar</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>15 €</span></span></li><li><span class="ll-nom">Couscous</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>15 €</span></span></li><li><span class="ll-nom">Tajine poulet</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>15 €</span></span></li><li><span class="ll-nom">Tajine aubergine</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>15 €</span></span></li><li><span class="ll-nom">Brick la pièce</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>3 €</span></span></li>      </ul>
+    </div>
+    <a class="touche-longue" href="tel:+33984525667"><span>Commander par téléphone</span><b>09 84 52 56 67</b></a>
+  </section>
+
+  <section class="module" id="menus" aria-labelledby="t-menus">
+    <h3 id="t-menus" class="module-titre"><span>Menus</span></h3>
+    <p class="module-accroche">Les formules à petit prix : menus étudiant et menu Kids.</p>
+    <ul class="compteurs">
+      <li><span class="cp-ecran" aria-hidden="true">8<i>€</i></span><span class="cp-txt"><small>Menu étudiant</small><b>Menu tacos</b> Tacos, frites et boisson<span class="sr"> : 8 €</span></span></li>
+      <li><span class="cp-ecran" aria-hidden="true">6<i>€</i></span><span class="cp-txt"><small>Menu étudiant</small><b>Menu burger</b> Burger, frites et boisson<span class="sr"> : 6 €</span></span></li>
+      <li><span class="cp-ecran" aria-hidden="true">10<i>€</i></span><span class="cp-txt"><small>Menu étudiant</small><b>Menu pizza</b> Pizza et boisson<span class="sr"> : 10 €</span><span class="ac" role="note"><b>À confirmer</b> Menu pizza à 10 € alors que la pizza 33 cm seule coûte 10,50 € : taille et prix à confirmer.</span></span></li>
+      <li><span class="cp-ecran" aria-hidden="true">7<i>€</i></span><span class="cp-txt"><small>Menu Kids</small><b>Menu Kids</b> 1 cheese burger ou 4 nuggets, 1 frite, 1 Capri-Sun<span class="sr"> : 7 €</span></span></li>
+    </ul>
+    <span class="ac" role="note"><b>À confirmer</b> Conditions du menu étudiant (carte étudiante ? horaires ?) : à confirmer.</span>
+  </section>
+
+  <section class="module" id="desserts" aria-labelledby="t-desserts">
+    <h3 id="t-desserts" class="module-titre"><span>Desserts &amp; boissons</span></h3>
+    <div class="bases">
+      <div class="lcd"><ul class="lcd-lignes"><li><span class="ll-nom">Tarte</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>3,50 €</span></span></li><li><span class="ll-nom">Tiramisu</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>3,50 €</span></span></li><li><span class="ll-nom">Café ou thé</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>1,50 €</span></span></li></ul></div>
+      <div class="lcd"><ul class="lcd-lignes"><li><span class="ll-nom">Eau</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>1 €</span></span></li><li><span class="ll-nom">Soda 33 cl</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>1,80 €</span></span></li><li><span class="ll-nom">Soda 50 cl</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>2,20 €</span></span></li><li><span class="ll-nom">Soda 1,25 L</span><span class="ll-pts" aria-hidden="true"></span><span class="ll-prix"><span>3 €</span></span></li></ul></div>
+    </div>
+  </section>
+</section>
+
+<section class="infos" id="infos" aria-labelledby="infos-titre">
+  <h2 id="infos-titre" class="plaque-titre">Horaires &amp; accès</h2>
+  <div class="infos-grille">
+    <div class="module module-plat">
+      <h3 class="module-titre"><span>Horaires</span></h3>
+      <table class="matrice">
+        <caption class="sr">Horaires d'ouverture : un voyant allumé par service</caption>
+        <thead><tr><th scope="col"><span class="sr">Jour</span></th><th scope="col">Midi</th><th scope="col">Soir</th></tr></thead>
+        <tbody>
+        <tr data-jour="0">
+          <th scope="row">Lundi</th>
+          <td><span class="mx"></span>Fermé</td>
+          <td><span class="mx"></span>Fermé</td>
+        </tr>
+        <tr data-jour="1">
+          <th scope="row">Mardi</th>
+          <td><span class="mx on"></span>11h–14h</td>
+          <td><span class="mx on"></span>18h–22h30</td>
+        </tr>
+        <tr data-jour="2">
+          <th scope="row">Mercredi</th>
+          <td><span class="mx on"></span>11h–14h</td>
+          <td><span class="mx on"></span>18h–22h30</td>
+        </tr>
+        <tr data-jour="3">
+          <th scope="row">Jeudi</th>
+          <td><span class="mx on"></span>11h–14h</td>
+          <td><span class="mx on"></span>18h–22h30</td>
+        </tr>
+        <tr data-jour="4">
+          <th scope="row">Vendredi</th>
+          <td><span class="mx on"></span>11h–14h</td>
+          <td><span class="mx on"></span>18h–22h30</td>
+        </tr>
+        <tr data-jour="5">
+          <th scope="row">Samedi</th>
+          <td><span class="mx on"></span>11h–14h</td>
+          <td><span class="mx on"></span>18h–22h30</td>
+        </tr>
+        <tr data-jour="6">
+          <th scope="row">Dimanche</th>
+          <td><span class="mx"></span>Fermé</td>
+          <td><span class="mx on"></span>18h–22h</td>
+        </tr>
+        </tbody>
+      </table>
+      <span class="ac" role="note"><b>À confirmer</b> Horaires des jours fériés et congés annuels : à confirmer.</span>
+    </div>
+    <div class="module module-plat">
+      <h3 class="module-titre"><span>Adresse</span></h3>
+      <p class="adr">165 Grande Rue<br>01120 Montluel</p>
+      <p>À environ 400 m de la gare de Montluel.</p>
+      <p class="liens"><a class="touche-plate" href="https://www.google.com/maps/search/?api=1&amp;query=Rayon+de+Soleil+165+Grande+Rue+01120+Montluel" target="_blank" rel="noopener" aria-label="Itinéraire sur Google Maps (nouvel onglet)">Itinéraire</a> <a class="touche-plate" href="tel:+33984525667">09 84 52 56 67</a></p>
+      <h4>Sur place, à emporter, livré</h4>
+      <p>Mangez sur place, appelez pour emporter, ou faites-vous livrer avec Uber Eats et Deliveroo.</p>
+      <h4>Paiement</h4>
+      <p>Carte bancaire et espèces.</p>
+      <span class="ac" role="note"><b>À confirmer</b> Titres-restaurant non acceptés : information donnée « je crois », à confirmer avec le restaurant.</span>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis" aria-labelledby="avis-titre">
+  <div class="avis-ecran">
+    <h2 id="avis-titre"><span class="avis-chiffre">4,6</span><span class="avis-sur">/5 sur Google</span></h2>
+  </div>
+  <span class="ac" role="note"><b>À confirmer</b> Note Google relevée pour le brief : à vérifier le jour de la mise en ligne (elle évolue).</span>
+  <p><a class="touche-plate" href="https://www.google.com/maps/search/?api=1&amp;query=Rayon+de+Soleil+165+Grande+Rue+01120+Montluel" target="_blank" rel="noopener" aria-label="Lire les avis sur Google (nouvel onglet)">Lire les avis sur Google</a></p>
+  <span class="ac ac-bloc" role="note"><b>À fournir</b> 3 à 5 avis Google copiés mot pour mot (prénom, date, accord de l'auteur). Les avis « reformulés » de l'ancien site ne sont pas repris.</span>
+
+</section>
+
+<section class="faq-zone" id="faq" aria-labelledby="faq-titre">
+  <h2 id="faq-titre" class="plaque-titre">Questions</h2>
+  <div class="faq">
+<details>
+<summary>Quels sont les horaires ?</summary>
+<div class="rep"><p>Du mardi au samedi de 11h à 14h et de 18h à 22h30, le dimanche de 18h à 22h. Fermé le lundi.</p></div>
+</details>
+<details>
+<summary>Rayon de Soleil est-il halal ?</summary>
+<div class="rep"><p>Oui, c&#39;est un fast-food halal : tacos, pizzas, burgers, sandwichs, assiettes et plats orientaux.</p><span class="ac" role="note"><b>À confirmer</b> Origine halal de chaque viande : le site indique « cuisine halal » sans détail par produit.</span></div>
+</details>
+<details>
+<summary>Peut-on se faire livrer ?</summary>
+<div class="rep"><p>Oui, sur Uber Eats et Deliveroo. Pour emporter ou manger sur place, appelez le 09 84 52 56 67.</p></div>
+</details>
+<details>
+<summary>Quelle sauce dans le tacos ?</summary>
+<div class="rep"><p>La fiche du tacos indique une sauce fromagère. L&#39;ancien site disait aussi « la sauce de votre choix ».</p><span class="ac" role="note"><b>À confirmer</b> Sauce du tacos : la fiche dit « sauce fromagère », l&#39;ancienne FAQ dit « la sauce de votre choix ». Le restaurant doit trancher.</span></div>
+</details>
+<details>
+<summary>Combien coûtent les pizzas ?</summary>
+<div class="rep"><p>10,50 € en 33 cm, 16 € en 40 cm, 21 € en 50 cm, quelle que soit la recette.</p><span class="ac" role="note"><b>À confirmer</b> Le brief parle de pizzas 33 et 50 cm ; le site actuel affiche aussi une 40 cm à 16 €. À confirmer.</span></div>
+</details>
+<details>
+<summary>Comment commander un tajine ou un couscous ?</summary>
+<div class="rep"><p>Les plats orientaux se commandent par téléphone au 09 84 52 56 67, 2 plats minimum.</p></div>
+</details>
+<details>
+<summary>Quels moyens de paiement ?</summary>
+<div class="rep"><p>Carte bancaire et espèces.</p><span class="ac" role="note"><b>À confirmer</b> Titres-restaurant non acceptés : information donnée « je crois », à confirmer avec le restaurant.</span></div>
+</details>
+</div>
+
+</section>
+</main>
+
+<footer class="pied">
+  <div class="pied-grille">
+    <div><picture class="pied-logo">
+<source type="image/avif" srcset="../assets/logo-160.avif 160w, ../assets/logo-320.avif 320w" sizes="(min-width: 900px) 150px, 112px">
+<img src="../assets/logo-160.webp" srcset="../assets/logo-160.webp 160w, ../assets/logo-320.webp 320w" sizes="(min-width: 900px) 150px, 112px" width="320" height="241" alt="Rayon de Soleil" >
+</picture>
+<p>Fast-food halal à Montluel (Ain), près de Dagneux, La Boisse, Beynost, Miribel.</p></div>
+    <div><p><b>165 Grande Rue, 01120 Montluel</b></p><p><a href="tel:+33984525667">09 84 52 56 67</a></p><p><a class="" href="https://www.instagram.com/rayondesoleil01120/" target="_blank" rel="noopener">Instagram @rayondesoleil01120</a></p></div>
+    <div><p><a class="" href="https://www.ubereats.com/fr/store/rayon-de-soleil/W04fgz4BWV-YGe-6XomtNg" target="_blank" rel="noopener">Uber Eats</a> · <a class="" href="https://deliveroo.fr/fr/menu/lyon/lyon-montluel/rayon-de-soleil" target="_blank" rel="noopener">Deliveroo</a></p><p><a href="mentions-legales.html">Mentions légales</a></p><p class="nc">Photos non contractuelles.</p></div>
+  </div>
+</footer>
+
+<nav class="barre-bas" aria-label="Commander">
+  <a class="bb bb-appel" href="tel:+33984525667">Appeler</a>
+  <a class="bb bb-ue" href="https://www.ubereats.com/fr/store/rayon-de-soleil/W04fgz4BWV-YGe-6XomtNg" target="_blank" rel="noopener" aria-label="Commander sur Uber Eats (nouvel onglet)">Uber Eats</a>
+  <a class="bb bb-dv" href="https://deliveroo.fr/fr/menu/lyon/lyon-montluel/rayon-de-soleil" target="_blank" rel="noopener" aria-label="Commander sur Deliveroo (nouvel onglet)">Deliveroo</a>
+</nav>
+
+<script src="../assets/js/commun.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

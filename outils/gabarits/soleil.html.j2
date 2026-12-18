@@ -1,0 +1,302 @@
+{% import "_macros.j2" as m with context %}
+<!doctype html>
+<html lang="fr">
+<head>
+{{ m.tete("Rayon de Soleil · Tacos, pizzas & burgers halal à Montluel", "Fast-food halal au 165 Grande Rue à Montluel : tacos dès 7,50 €, pizzas, burgers dès 4,50 €, plats orientaux sur commande. Sur place, à emporter ou en livraison Uber Eats et Deliveroo.", ["anybody", "atkinson"], "#26120A") }}
+<script type="application/ld+json">{{ jsonld | safe }}</script>
+</head>
+<body>
+<a class="evitement" href="#carte">Aller à la carte</a>
+
+<header class="haut" id="haut" data-phase="midi">
+  <div class="barre">
+    <a class="logo" href="#haut" aria-label="Rayon de Soleil, haut de page">{{ m.logo() }}</a>
+    <nav class="nav-haut" aria-label="Sections">
+      <a href="#carte">La carte</a><a href="#infos">Horaires & accès</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="btn-tel-haut" href="{{ r.tel_lien }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Appeler</span></a>
+  </div>
+
+  <section class="ciel" aria-labelledby="etat-titre">
+    <div class="arc-zone">
+      <svg class="arc" viewBox="0 0 400 236" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="halo"><stop offset="0" stop-color="var(--soleil)" stop-opacity=".9"/><stop offset=".45" stop-color="var(--soleil)" stop-opacity=".35"/><stop offset="1" stop-color="var(--soleil)" stop-opacity="0"/></radialGradient>
+          <clipPath id="sous-horizon"><rect x="0" y="0" width="400" height="{{ ARC.cy }}"/></clipPath>
+        </defs>
+        <path class="arc-trace" d="{{ arc_d(540, 1440) }}"/>
+        {% for h in range(10, 24) %}{% set p = arc_pt(h * 60) %}<circle class="arc-heure" cx="{{ p[0] }}" cy="{{ p[1] }}" r="1.6"/>{% endfor %}
+        <g class="bandes">
+          {% for a, b in d.horaires[1].plages %}
+          {% set ta = minutes(a) %}{% set tb = minutes(b) %}
+          <path class="bande" d="{{ arc_d(ta, tb) }}"/>
+          <path id="lab{{ loop.index }}" class="lab-trace" d="{{ arc_d(ta - 40, tb + 40, 17) }}"/>
+          <text class="lab"><textPath href="#lab{{ loop.index }}" startOffset="50%" text-anchor="middle">{{ a | heure }} – {{ b | heure }}</textPath></text>
+          {% endfor %}
+        </g>
+        <g class="soleil" clip-path="url(#sous-horizon)">
+          {% set p = arc_pt(19 * 60) %}
+          <g class="soleil-pos" transform="translate({{ p[0] }} {{ p[1] }})">
+            <circle r="44" fill="url(#halo)"/>
+            <circle class="soleil-disque" r="15"/>
+          </g>
+        </g>
+        <line class="horizon-ligne" x1="0" y1="{{ ARC.cy }}" x2="400" y2="{{ ARC.cy }}"/>
+      </svg>
+      <div class="etat" aria-live="polite">
+        <p class="etat-titre" id="etat-titre">Ouvert</p>
+        <p class="etat-detail" id="etat-detail">mar.–sam. 11h–14h et 18h–22h30</p>
+      </div>
+      <label class="sr" for="curseur-heure">Faire glisser le soleil pour voir si c'est ouvert à une autre heure aujourd'hui</label>
+      <input class="curseur" id="curseur-heure" type="range" min="540" max="1440" step="15" value="1140" aria-describedby="etat-detail">
+    </div>
+    <p class="astuce"><span id="astuce-txt">Faites glisser le soleil pour voir une autre heure</span> <button type="button" class="retour" id="retour" hidden>Revenir à maintenant</button></p>
+  </section>
+
+  <div class="horizon">
+    <ul class="plats-horizon">
+      <li class="ph ph-tacos"><a href="#tacos">{{ m.plat("tacos", "(min-width: 900px) 260px, 34vw", "ph-img", "Tacos gratiné et frites maison", prio=true) }}<span class="ph-nom">Tacos</span><span class="ph-prix">dès 7,50&nbsp;€</span></a></li>
+      <li class="ph ph-pizza"><a href="#pizzas">{{ m.plat("pz_royale", "(min-width: 900px) 220px, 28vw", "ph-img", "Pizza royale") }}<span class="ph-nom">Pizzas</span><span class="ph-prix">dès 10,50&nbsp;€</span></a></li>
+      <li class="ph ph-burger"><a href="#burgers">{{ m.plat("burger", "(min-width: 900px) 200px, 28vw", "ph-img", "Burger au cheddar") }}<span class="ph-nom">Burgers</span><span class="ph-prix">dès 4,50&nbsp;€</span></a></li>
+      <li class="ph ph-tenders"><a href="#burgers">{{ m.plat("sn_tenders", "(min-width: 900px) 180px, 24vw", "ph-img", "Tenders et sauce") }}<span class="ph-nom">Tenders ×3</span><span class="ph-prix">4,50&nbsp;€</span></a></li>
+    </ul>
+  </div>
+
+  <div class="sol-actions">
+    <h1>Tacos, pizzas &amp; burgers halal <span>au 165 Grande Rue, Montluel</span></h1>
+    <div class="actions">
+      <a class="btn btn-appel" href="{{ r.tel_lien }}"><span class="btn-l1">Appeler pour emporter</span><span class="btn-l2">{{ r.tel }}</span></a>
+      {{ m.ext(r.liens.ubereats, "btn btn-ue", "Uber Eats", "Commander sur Uber Eats (nouvel onglet)") }}
+      {{ m.ext(r.liens.deliveroo, "btn btn-dv", "Deliveroo", "Commander sur Deliveroo (nouvel onglet)") }}
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="carte" id="carte" aria-labelledby="carte-titre">
+  <div class="carte-tete">
+    <h2 id="carte-titre">La carte</h2>
+    <p>Tout est halal. Frites et pain maison.</p>
+  </div>
+  <nav class="cats" aria-label="Catégories de la carte">
+    <ul>{% for c in d.categories %}<li><a href="#{{ c.id }}">{{ c.court }}</a></li>{% endfor %}</ul>
+  </nav>
+
+  {% set c = cats.tacos %}
+  <section class="cat cat-tacos" id="tacos" aria-labelledby="t-tacos">
+    <div class="cat-tete">
+      <h3 id="t-tacos">{{ c.titre }}</h3>
+      <p class="cat-accroche">{{ c.accroche }}</p>
+      {{ m.plat("galette", "(min-width: 900px) 240px, 40vw", "cat-photo", "Galette grillée") }}
+    </div>
+    <ul class="lignes">
+      {% for a in c.articles %}
+      <li class="ligne">
+        <div class="l-txt"><h4>{{ a.nom }}</h4><p>{{ a.desc }}</p>{{ m.ac(a.ac) }}</div>
+        <div class="l-prix">{{ m.prix(a.prix) }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="compo">
+      <div class="compo-bloc">
+        <h4>1 viande au choix</h4>
+        <ul class="puces">{% for v in d.viandes %}<li>{{ v }}</li>{% endfor %}</ul>
+        {{ m.ac(d.viandes_ac) }}
+      </div>
+      <div class="compo-bloc">
+        <h4>Suppléments <span class="prix-chip">+{{ d.supplements.prix | euros }}</span></h4>
+        <ul class="puces">{% for v in d.supplements.liste %}<li>{{ v }}</li>{% endfor %}</ul>
+        {{ m.ac(d.supplements.ac) }}
+      </div>
+      <ul class="options">
+        {% for o in c.options %}<li><b>{{ o[1] | euros }}</b> <span><strong>{{ o[0] }}</strong> {{ o[2] }}</span></li>{% endfor %}
+      </ul>
+      {{ m.ac(c.sauces_ac) }}
+    </div>
+  </section>
+
+  {% set c = cats.pizzas %}
+  <section class="cat cat-pizzas" id="pizzas" aria-labelledby="t-pizzas">
+    <div class="cat-tete">
+      <h3 id="t-pizzas">{{ c.titre }}</h3>
+      <p class="cat-accroche">{{ c.accroche }}</p>
+    </div>
+    <fieldset class="tailles">
+      <legend>Choisissez la taille : le prix vaut pour toutes les recettes</legend>
+      <div class="tailles-choix">
+        {% for t, p in c.tailles %}
+        <label class="taille t{{ loop.index }}"><input type="radio" name="taille" value="{{ p }}" {% if loop.first %}checked{% endif %}><span class="disque"><span class="t-cm">{{ t }}</span><span class="t-px">{{ p | euros }}</span></span></label>
+        {% endfor %}
+      </div>
+      <p class="taille-annonce" aria-live="polite">Toutes les pizzas <span id="taille-txt">33 cm</span> à <b id="taille-prix">10,50&nbsp;€</b></p>
+      {{ m.ac(c.tailles_ac) }}
+    </fieldset>
+    <div class="pizzas-photos" role="list" aria-label="Pizzas en photo">
+      {% for b in c.bases %}{% for nom, desc, ph in b.recettes %}{% if ph %}
+      <figure role="listitem">{{ m.plat(ph, "(min-width: 900px) 180px, 36vw", "pz", "Pizza " ~ nom) }}<figcaption>{{ nom }}</figcaption></figure>
+      {% endif %}{% endfor %}{% endfor %}
+    </div>
+    <div class="bases">
+      {% for b in c.bases %}
+      <div class="base">
+        <h4>{{ b.nom }} <small>{{ b.recettes | length }} recettes</small></h4>
+        <ul>{% for nom, desc, ph in b.recettes %}<li><b>{{ nom }}</b> <span>{{ desc }}</span></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+    {{ m.ac(c.charcuterie_ac) }}
+  </section>
+
+  {% set c = cats.burgers %}
+  <section class="cat cat-burgers" id="burgers" aria-labelledby="t-burgers">
+    <div class="cat-tete">
+      <h3 id="t-burgers">{{ c.titre }}</h3>
+      <p class="cat-accroche">{{ c.accroche }}</p>
+    </div>
+    <ul class="burgers">
+      {% for a in c.articles %}
+      <li>{{ m.plat(a.photo, "(min-width: 900px) 200px, 40vw", "b-img", a.nom) }}<h4>{{ a.nom }}</h4>{{ m.prix(a.prix) }}</li>
+      {% endfor %}
+    </ul>
+    {{ m.ac(c.compo_ac) }}
+    <h4 class="sous-titre">Snacks &amp; frites maison</h4>
+    <ul class="lignes lignes-serrees">
+      {% for a in c.snacks %}
+      <li class="ligne"><div class="l-txt"><h4>{{ a.nom }} {% if a.qte %}<small>{{ a.qte }}</small>{% endif %}</h4></div><div class="l-prix">{{ m.prix(a.prix) }}</div></li>
+      {% endfor %}
+    </ul>
+    <div class="partage">
+      {{ m.plat(c.partage.photo, "(min-width: 900px) 260px, 50vw", "partage-img", "Crunch Box") }}
+      <div><h4>{{ c.partage.nom }} <small>à partager</small></h4><p>{{ c.partage.desc }}</p><p class="gros-prix">{{ c.partage.prix | euros }}</p></div>
+    </div>
+  </section>
+
+  {% set c = cats.salades %}
+  <section class="cat cat-salades" id="salades" aria-labelledby="t-salades">
+    <div class="cat-tete">
+      <h3 id="t-salades">{{ c.titre }}</h3>
+      <p class="cat-accroche">{{ c.accroche }}</p>
+      {{ m.plat("salade", "(min-width: 900px) 220px, 38vw", "cat-photo", "Salade composée") }}
+    </div>
+    <ul class="lignes">
+      {% for a in c.articles %}
+      <li class="ligne"><div class="l-txt"><h4>{{ a.nom }}</h4><p>{{ a.desc }}</p>{{ m.ac(a.ac) }}</div><div class="l-prix">{{ m.prix(a.prix) }}</div></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% set c = cats.orientaux %}
+  <section class="cat cat-orientaux" id="orientaux" aria-labelledby="t-orientaux">
+    <div class="orient">
+      <div class="orient-txt">
+        <h3 id="t-orientaux">{{ c.titre }}</h3>
+        <p class="orient-regle"><b>Sur commande</b> <b>2 plats minimum</b> <b>Par téléphone</b></p>
+        <ul class="lignes">
+          {% for a in c.articles %}<li class="ligne"><div class="l-txt"><h4>{{ a.nom }}</h4></div><div class="l-prix">{{ m.prix(a.prix) }}</div></li>{% endfor %}
+        </ul>
+        <a class="btn btn-appel btn-appel-sombre" href="{{ r.tel_lien }}"><span class="btn-l1">Commander par téléphone</span><span class="btn-l2">{{ r.tel }}</span></a>
+      </div>
+      {{ m.plat("couscous", "(min-width: 900px) 380px, 80vw", "orient-img", "Couscous aux légumes") }}
+    </div>
+  </section>
+
+  {% set c = cats.menus %}
+  <section class="cat cat-menus" id="menus" aria-labelledby="t-menus">
+    <div class="cat-tete">
+      <h3 id="t-menus">{{ c.titre }}</h3>
+      <p class="cat-accroche">{{ c.accroche }}</p>
+    </div>
+    <div class="affiche">
+      {% for g in c.groupes %}
+      <div class="affiche-groupe">
+        <h4>{{ g.nom }}</h4>
+        {{ m.ac(g.ac) }}
+        <ul>
+          {% for a in g.articles %}
+          <li><span class="aff-prix">{{ a.prix[0][1] }}<small>€</small></span><span class="aff-txt"><b>{{ a.nom }}</b> {{ a.desc }}</span>{{ m.ac(a.ac) }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      {{ m.plat("kids", "(min-width: 900px) 300px, 70vw", "affiche-img", "Menu Kids : burger, frites et Capri-Sun") }}
+    </div>
+  </section>
+
+  {% set c = cats.desserts %}
+  <section class="cat cat-desserts" id="desserts" aria-labelledby="t-desserts">
+    <div class="cat-tete">
+      <h3 id="t-desserts">{{ c.titre }}</h3>
+    </div>
+    <div class="deux-col">
+      <ul class="lignes lignes-serrees">
+        {% for a in c.articles %}<li class="ligne"><div class="l-txt"><h4>{{ a.nom }}</h4></div><div class="l-prix">{{ m.prix(a.prix) }}</div></li>{% endfor %}
+      </ul>
+      <ul class="lignes lignes-serrees">
+        {% for n, p in c.boissons %}<li class="ligne"><div class="l-txt"><h4>{{ n }}</h4></div><div class="l-prix"><span class="px"><b>{{ p | euros }}</b></span></div></li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+</section>
+
+<section class="infos" id="infos" aria-labelledby="infos-titre">
+  <h2 id="infos-titre">Horaires &amp; accès</h2>
+  <div class="infos-grille">
+    <div class="semaine">
+      <h3>La semaine du soleil</h3>
+      <p class="semaine-legende" aria-hidden="true"><span>9h</span><span>12h</span><span>15h</span><span>18h</span><span>21h</span><span>0h</span></p>
+      <ul class="jours">
+        {% for j in d.horaires %}
+        <li data-jour="{{ loop.index0 }}">
+          <span class="j-nom">{{ j.jour }}</span>
+          <span class="j-piste" aria-hidden="true">{% for a, b in j.plages %}<i style="--a:{{ ((minutes(a) - 540) / 900 * 100) | round(2) }}%;--b:{{ ((minutes(b) - 540) / 900 * 100) | round(2) }}%"></i>{% endfor %}<em class="j-maint"></em></span>
+          <span class="j-txt">{{ plages_txt(j.plages) | replace("et", "·") }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {{ m.ac(r.feries_ac) }}
+    </div>
+    <div class="adresse">
+      <h3>Nous trouver</h3>
+      <p class="adr">{{ r.rue }}<br>{{ r.cp }} {{ r.ville }}</p>
+      <p>{{ r.gare }}</p>
+      <p class="adr-liens">{{ m.ext(r.liens.maps, "lien-fort", "Itinéraire", "Itinéraire sur Google Maps (nouvel onglet)") }} <a class="lien-fort" href="{{ r.tel_lien }}">{{ r.tel }}</a></p>
+      <h3>Sur place, à emporter, livré</h3>
+      <p>Mangez sur place, appelez pour emporter, ou faites-vous livrer avec Uber Eats et Deliveroo.</p>
+      <h3>Paiement</h3>
+      <p>{{ r.paiement }}</p>
+      {{ m.ac(r.paiement_ac) }}
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis" aria-labelledby="avis-titre">
+  <h2 id="avis-titre" class="avis-note"><span class="note-chiffre">{{ r.note }}</span><span class="note-sur">/5 sur Google</span></h2>
+  {{ m.ac(r.note_ac) }}
+  <p>{{ m.ext(r.liens.maps, "lien-fort", "Lire les avis sur Google", "Lire les avis sur Google (nouvel onglet)") }}</p>
+  {{ m.avis_placeholder() }}
+</section>
+
+<section class="faq-zone" id="faq" aria-labelledby="faq-titre">
+  <h2 id="faq-titre">Questions fréquentes</h2>
+  {{ m.faq_liste() }}
+</section>
+</main>
+
+<footer class="pied">
+  <div class="pied-grille">
+    <div>{{ m.logo("pied-logo", prio=false) }}<p>{{ r.type }} à {{ r.ville }} ({{ r.departement }}), près de {{ r.proches | join(", ") }}.</p></div>
+    <div><p><b>{{ r.rue }}, {{ r.cp }} {{ r.ville }}</b></p><p><a href="{{ r.tel_lien }}">{{ r.tel }}</a></p><p>{{ m.ext(r.liens.instagram, "", "Instagram " ~ r.instagram) }}</p></div>
+    <div><p>{{ m.ext(r.liens.ubereats, "", "Uber Eats") }} · {{ m.ext(r.liens.deliveroo, "", "Deliveroo") }}</p><p>{{ m.mentions_lien() }}</p><p class="nc">Photos non contractuelles.</p></div>
+  </div>
+</footer>
+
+<nav class="barre-bas" aria-label="Commander">
+  <a class="bb bb-appel" href="{{ r.tel_lien }}">Appeler</a>
+  {{ m.ext(r.liens.ubereats, "bb bb-ue", "Uber Eats", "Commander sur Uber Eats (nouvel onglet)") }}
+  {{ m.ext(r.liens.deliveroo, "bb bb-dv", "Deliveroo", "Commander sur Deliveroo (nouvel onglet)") }}
+</nav>
+
+<script src="../assets/js/commun.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

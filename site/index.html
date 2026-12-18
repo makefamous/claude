@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayon de Soleil · 3 versions du nouveau site</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+@font-face{font-family:"Anybody";src:url(assets/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(assets/fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#141210;color:#F2EDE4;font:400 1.0625rem/1.5 "Atkinson",system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:2rem clamp(1rem,5vw,2.5rem) 4rem}
+h1{font:900 clamp(2.4rem,9vw,4.6rem)/.95 "Anybody",sans-serif;font-stretch:70%;margin:0 0 .8rem}
+.intro{max-width:60ch;color:#CFC6B8;margin:0 0 2rem}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem}
+li a{display:grid;gap:1rem;padding:1.2rem;border-radius:18px;text-decoration:none;color:inherit;border:1.5px solid rgba(242,237,228,.18);transition:border-color .2s ease}
+li a:hover,li a:focus-visible{border-color:#FFC21A}
+h2{margin:0;font:850 1.9rem/1 "Anybody",sans-serif;font-stretch:80%}
+h2 small{display:block;font:700 .9rem/1.3 "Atkinson",sans-serif;color:#FFC21A;margin-bottom:.4rem}
+p{margin:0;color:#CFC6B8}
+.voir{font-weight:700;color:#F2EDE4}
+:focus-visible{outline:3px solid #FFC21A;outline-offset:3px}
+@media (min-width:900px){ol{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Rayon de Soleil : 3 versions du site</h1>
+<p class="intro">Même carte, mêmes prix, mêmes informations : seule la mise en scène change. Les repères en pointillés signalent les informations à confirmer avec le restaurant ; ajoutez <b>?propre</b> à l'adresse d'une page pour les masquer.</p>
+<ol>
+<li><a href="soleil/"><h2><small>Version A</small>La course du soleil</h2><p>Le haut de page est un ciel qui suit l'heure réelle à Montluel ; les heures d'ouverture sont tracées sur la course du soleil, qu'on peut faire glisser.</p><span class="voir">Ouvrir la version A</span></a></li>
+<li><a href="compo/"><h2><small>Version B</small>La compo du jour</h2><p>Un match de nuit : les plats sont alignés sur le terrain, les prix sont des numéros de maillot, et le statut s'affiche comme un score en direct.</p><span class="voir">Ouvrir la version B</span></a></li>
+<li><a href="borne/"><h2><small>Version C</small>La borne chromée</h2><p>Le site devient une borne de commande en chrome, assortie aux lettres du logo : touches, écran à points lumineux et grand bouton rouge pour appeler.</p><span class="voir">Ouvrir la version C</span></a></li>
+</ol>
+</main>
+</body>
+</html>

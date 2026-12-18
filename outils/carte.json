@@ -1,0 +1,196 @@
+{
+  "_lisezmoi": "Source unique des contenus des 3 sites. Tout vient du site actuel rayon-de-soleil01.com ou du brief. Ne rien inventer : ce qui est douteux porte un champ \"ac\" (à confirmer) affiché sur le site. Après modification : python3 outils/construire.py",
+  "resto": {
+    "nom": "Rayon de Soleil",
+    "type": "Fast-food halal",
+    "rue": "165 Grande Rue",
+    "cp": "01120",
+    "ville": "Montluel",
+    "departement": "Ain",
+    "gare": "À environ 400 m de la gare de Montluel.",
+    "tel": "09 84 52 56 67",
+    "tel_lien": "tel:+33984525667",
+    "note": "4,6",
+    "note_ac": "Note Google relevée pour le brief : à vérifier le jour de la mise en ligne (elle évolue).",
+    "instagram": "@rayondesoleil01120",
+    "liens": {
+      "ubereats": "https://www.ubereats.com/fr/store/rayon-de-soleil/W04fgz4BWV-YGe-6XomtNg",
+      "deliveroo": "https://deliveroo.fr/fr/menu/lyon/lyon-montluel/rayon-de-soleil",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Rayon+de+Soleil+165+Grande+Rue+01120+Montluel",
+      "instagram": "https://www.instagram.com/rayondesoleil01120/"
+    },
+    "proches": ["Dagneux", "La Boisse", "Beynost", "Miribel"],
+    "services": ["Sur place", "À emporter", "Livraison Uber Eats et Deliveroo"],
+    "paiement": "Carte bancaire et espèces.",
+    "paiement_ac": "Titres-restaurant non acceptés : information donnée « je crois », à confirmer avec le restaurant.",
+    "feries_ac": "Horaires des jours fériés et congés annuels : à confirmer."
+  },
+  "horaires": [
+    {"jour": "Lundi", "court": "lun.", "plages": []},
+    {"jour": "Mardi", "court": "mar.", "plages": [["11:00", "14:00"], ["18:00", "22:30"]]},
+    {"jour": "Mercredi", "court": "mer.", "plages": [["11:00", "14:00"], ["18:00", "22:30"]]},
+    {"jour": "Jeudi", "court": "jeu.", "plages": [["11:00", "14:00"], ["18:00", "22:30"]]},
+    {"jour": "Vendredi", "court": "ven.", "plages": [["11:00", "14:00"], ["18:00", "22:30"]]},
+    {"jour": "Samedi", "court": "sam.", "plages": [["11:00", "14:00"], ["18:00", "22:30"]]},
+    {"jour": "Dimanche", "court": "dim.", "plages": [["18:00", "22:00"]]}
+  ],
+  "viandes": ["Steak", "Escalope", "Cordon bleu", "Marinée", "Kebab", "Tenders", "Nuggets", "Merguez"],
+  "viandes_ac": "Origine halal de chaque viande : le site indique « cuisine halal » sans détail par produit.",
+  "supplements": {
+    "prix": "1,50",
+    "liste": ["Reblochon", "Raclette", "Cheddar", "Boursin", "Chèvre", "Mozza", "Qui rit", "Chakchouka", "Œuf", "Jambon"],
+    "ac": "« Jambon » dans une carte halal : préciser la viande (dinde ? bœuf ?)."
+  },
+  "categories": [
+    {
+      "id": "tacos",
+      "titre": "Tacos & co",
+      "court": "Tacos",
+      "accroche": "Une viande, des crudités, une sauce : choisissez le format.",
+      "photo": "tacos",
+      "articles": [
+        {"nom": "Tacos", "prix": [["Simple", "7,50"], ["Maxi", "11,50"]], "desc": "1 viande au choix, crudités, sauce fromagère", "photo": "tacos",
+         "ac": "Sauce du tacos : la fiche dit « sauce fromagère », l'ancienne FAQ dit « la sauce de votre choix ». Le restaurant doit trancher."},
+        {"nom": "Galette", "prix": [["", "8"]], "desc": "1 viande au choix, crudités, sauce au choix", "photo": "galette"},
+        {"nom": "Roulé", "prix": [["", "11,50"]], "desc": "1 viande au choix, crudités, sauce au choix"},
+        {"nom": "Sandwich", "prix": [["", "8"]], "desc": "1 viande au choix, crudités, sauce au choix, dans un pain maison"}
+      ],
+      "options": [
+        ["Viande en plus", "+3,50", "sur un tacos, une galette, un roulé ou un sandwich"],
+        ["En menu", "+3", "avec frites et boisson"]
+      ],
+      "sauces_ac": "Liste des sauces : non communiquée, à fournir."
+    },
+    {
+      "id": "pizzas",
+      "titre": "Pizzas",
+      "court": "Pizzas",
+      "accroche": "24 recettes, base tomate ou base crème. Le prix dépend de la taille, pas de la recette.",
+      "photo": "pz_royale",
+      "tailles": [["33 cm", "10,50"], ["40 cm", "16"], ["50 cm", "21"]],
+      "tailles_ac": "Le brief parle de pizzas 33 et 50 cm ; le site actuel affiche aussi une 40 cm à 16 €. À confirmer.",
+      "bases": [
+        {"nom": "Base tomate", "recettes": [
+          ["Margherita", "Mozza, olives", "pz_margherita"],
+          ["Fruits de mer", "Mozza, fruits de mer", ""],
+          ["4 fromages", "Mozza, chèvre, roquefort, emmental", "pz_4fromages"],
+          ["Végétarienne", "Mozza, poivrons, oignons, champignons, tomate", "pz_vegetarienne"],
+          ["L'Orientale", "Mozza, merguez, poivrons, œuf", "pz_orientale"],
+          ["Saumon", "Mozza, saumon", ""],
+          ["Thon", "Mozza, thon, oignons, olives", ""],
+          ["Napolitaine", "Mozza, anchois, câpres, olives", "pz_napolitaine"],
+          ["Kebab", "Mozza, kebab, oignons, olives", ""],
+          ["Chorizo", "Mozza, chorizo, poivrons, olives", ""],
+          ["Campione", "Mozza, viande hachée, poivrons, olives", ""],
+          ["Fabuleuse", "Mozza, viande hachée, chorizo, bacon", ""],
+          ["Royale", "Mozza, champignons frais, jambon, oignons, olives", "pz_royale"],
+          ["Moussaka", "Mozza, viande hachée, chèvre, oignons, aubergines", "pz_moussaka"]
+        ]},
+        {"nom": "Base crème", "recettes": [
+          ["Boisée", "Mozza, poulet, poivrons, sauce fromagère", "pz_boisee"],
+          ["4 fromages", "Mozza, emmental, chèvre, bleu", ""],
+          ["Savoyarde", "Mozza, jambon, pomme de terre, oignons", ""],
+          ["Chèvre-miel", "Mozza, chèvre, miel", "pz_chevremiel"],
+          ["Indienne", "Mozza, poulet mariné, poivrons, curry", ""],
+          ["Tartiflette", "Mozza, pomme de terre, lardons, oignons, reblochon", ""],
+          ["Forestière", "Mozza, poulet, champignons frais, sauce fromagère", "pz_forestiere"],
+          ["Saumon", "Mozza, saumon", ""],
+          ["Kebab", "Mozza, kebab, oignons, olives", ""],
+          ["Raclette", "Mozza, jambon, pomme de terre, raclette", ""]
+        ]}
+      ],
+      "charcuterie_ac": "Jambon, lardons, bacon, chorizo : préciser la viande utilisée (carte halal)."
+    },
+    {
+      "id": "burgers",
+      "titre": "Burgers & snacks",
+      "court": "Burgers",
+      "accroche": "Des burgers dès 4,50 €, et de quoi partager.",
+      "photo": "burger",
+      "articles": [
+        {"nom": "Burger", "prix": [["", "4,50"]], "photo": "burger"},
+        {"nom": "Maxi Burger", "prix": [["", "7"]], "photo": "maxi"},
+        {"nom": "Chicken", "prix": [["", "5"]], "photo": "chicken"},
+        {"nom": "Fish", "prix": [["", "5"]], "photo": "fish"}
+      ],
+      "compo_ac": "Composition des burgers : non communiquée, à fournir.",
+      "snacks": [
+        {"nom": "Nuggets", "qte": "×6", "prix": [["", "4,50"]]},
+        {"nom": "Bouchées", "qte": "×4", "prix": [["", "3,50"]], "photo": "sn_bouchees"},
+        {"nom": "Tenders", "qte": "×3", "prix": [["", "4,50"]], "photo": "sn_tenders"},
+        {"nom": "Onion rings", "qte": "×4", "prix": [["", "4,50"]], "photo": "sn_rings"},
+        {"nom": "Frites maison", "qte": "", "prix": [["Petite", "3"], ["Grande", "4"]], "photo": "frites"}
+      ],
+      "partage": {"nom": "Crunch Box", "prix": "12,50", "desc": "4 nuggets, 4 bouchées, 3 tenders, 4 onion rings", "photo": "crunch"}
+    },
+    {
+      "id": "salades",
+      "titre": "Salades & assiette",
+      "court": "Salades",
+      "accroche": "Une salade à 7,50 €, ou l'assiette complète avec la viande de votre choix.",
+      "photo": "salade",
+      "articles": [
+        {"nom": "Niçoise", "prix": [["", "7,50"]], "desc": "Salade, tomate, thon, olives, anchois", "photo": "salade"},
+        {"nom": "Soleil", "prix": [["", "7,50"]], "desc": "Salade, tomate, olives, maïs, mozza"},
+        {"nom": "L'assiette", "prix": [["", "15,50"]], "desc": "1 viande au choix, 1 sauce, salade, tomate, oignons, olives, maïs, mozza, oignons crispy, huile d'olive", "photo": "assiette",
+         "ac": "La photo de l'assiette montre des frites, la description n'en parle pas : à confirmer."}
+      ]
+    },
+    {
+      "id": "orientaux",
+      "titre": "Plats orientaux",
+      "court": "Orientaux",
+      "accroche": "Sur commande, 2 plats minimum, par téléphone.",
+      "photo": "couscous",
+      "sur_commande": true,
+      "articles": [
+        {"nom": "Tajine petit pois", "prix": [["", "15"]]},
+        {"nom": "Tajine mhamar", "prix": [["", "15"]]},
+        {"nom": "Couscous", "prix": [["", "15"]], "photo": "couscous"},
+        {"nom": "Tajine poulet", "prix": [["", "15"]]},
+        {"nom": "Tajine aubergine", "prix": [["", "15"]], "photo": "tajine_aubergine"},
+        {"nom": "Brick", "prix": [["la pièce", "3"]], "photo": "brick"}
+      ]
+    },
+    {
+      "id": "menus",
+      "titre": "Menus",
+      "court": "Menus",
+      "accroche": "Les formules à petit prix : menus étudiant et menu Kids.",
+      "photo": "menu_tacos",
+      "groupes": [
+        {"nom": "Menu étudiant", "ac": "Conditions du menu étudiant (carte étudiante ? horaires ?) : à confirmer.", "articles": [
+          {"nom": "Menu tacos", "prix": [["", "8"]], "desc": "Tacos, frites et boisson", "photo": "menu_tacos"},
+          {"nom": "Menu burger", "prix": [["", "6"]], "desc": "Burger, frites et boisson"},
+          {"nom": "Menu pizza", "prix": [["", "10"]], "desc": "Pizza et boisson",
+           "ac": "Menu pizza à 10 € alors que la pizza 33 cm seule coûte 10,50 € : taille et prix à confirmer."}
+        ]},
+        {"nom": "Menu Kids", "articles": [
+          {"nom": "Menu Kids", "prix": [["", "7"]], "desc": "1 cheese burger ou 4 nuggets, 1 frite, 1 Capri-Sun", "photo": "kids"}
+        ]}
+      ]
+    },
+    {
+      "id": "desserts",
+      "titre": "Desserts & boissons",
+      "court": "Desserts",
+      "accroche": "Pour finir, ou pour accompagner.",
+      "photo": "tarte",
+      "articles": [
+        {"nom": "Tarte", "prix": [["", "3,50"]], "photo": "tarte"},
+        {"nom": "Tiramisu", "prix": [["", "3,50"]]},
+        {"nom": "Café ou thé", "prix": [["", "1,50"]]}
+      ],
+      "boissons": [["Eau", "1"], ["Soda 33 cl", "1,80"], ["Soda 50 cl", "2,20"], ["Soda 1,25 L", "3"]]
+    }
+  ],
+  "faq": [
+    ["Quels sont les horaires ?", "Du mardi au samedi de 11h à 14h et de 18h à 22h30, le dimanche de 18h à 22h. Fermé le lundi.", ""],
+    ["Rayon de Soleil est-il halal ?", "Oui, c'est un fast-food halal : tacos, pizzas, burgers, sandwichs, assiettes et plats orientaux.", "viandes_ac"],
+    ["Peut-on se faire livrer ?", "Oui, sur Uber Eats et Deliveroo. Pour emporter ou manger sur place, appelez le 09 84 52 56 67.", ""],
+    ["Quelle sauce dans le tacos ?", "La fiche du tacos indique une sauce fromagère. L'ancien site disait aussi « la sauce de votre choix ».", "tacos_sauce"],
+    ["Combien coûtent les pizzas ?", "10,50 € en 33 cm, 16 € en 40 cm, 21 € en 50 cm, quelle que soit la recette.", "tailles_ac"],
+    ["Comment commander un tajine ou un couscous ?", "Les plats orientaux se commandent par téléphone au 09 84 52 56 67, 2 plats minimum.", ""],
+    ["Quels moyens de paiement ?", "Carte bancaire et espèces.", "paiement_ac"]
+  ]
+}

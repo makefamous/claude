@@ -1,0 +1,234 @@
+{
+ "assiette": {
+  "w": 552,
+  "h": 273,
+  "largeurs": [
+   280,
+   552
+  ]
+ },
+ "brick": {
+  "w": 468,
+  "h": 603,
+  "largeurs": [
+   280,
+   468
+  ]
+ },
+ "burger": {
+  "w": 600,
+  "h": 579,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "chicken": {
+  "w": 353,
+  "h": 278,
+  "largeurs": [
+   280,
+   353
+  ]
+ },
+ "couscous": {
+  "w": 579,
+  "h": 495,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "crunch": {
+  "w": 507,
+  "h": 689,
+  "largeurs": [
+   280,
+   507
+  ]
+ },
+ "fish": {
+  "w": 746,
+  "h": 447,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "frites": {
+  "w": 507,
+  "h": 435,
+  "largeurs": [
+   280,
+   507
+  ]
+ },
+ "galette": {
+  "w": 481,
+  "h": 526,
+  "largeurs": [
+   280,
+   481
+  ]
+ },
+ "kids": {
+  "w": 665,
+  "h": 367,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "maxi": {
+  "w": 501,
+  "h": 288,
+  "largeurs": [
+   280,
+   501
+  ]
+ },
+ "menu_tacos": {
+  "w": 523,
+  "h": 346,
+  "largeurs": [
+   280,
+   523
+  ]
+ },
+ "pz_4fromages": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_boisee": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_chevremiel": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_forestiere": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_margherita": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_moussaka": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_napolitaine": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_orientale": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_royale": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "pz_vegetarienne": {
+  "w": 640,
+  "h": 640,
+  "largeurs": [
+   280,
+   560
+  ]
+ },
+ "salade": {
+  "w": 434,
+  "h": 317,
+  "largeurs": [
+   280,
+   434
+  ]
+ },
+ "sn_bouchees": {
+  "w": 441,
+  "h": 677,
+  "largeurs": [
+   280,
+   441
+  ]
+ },
+ "sn_rings": {
+  "w": 532,
+  "h": 541,
+  "largeurs": [
+   280,
+   532
+  ]
+ },
+ "sn_tenders": {
+  "w": 449,
+  "h": 367,
+  "largeurs": [
+   280,
+   449
+  ]
+ },
+ "tacos": {
+  "w": 543,
+  "h": 411,
+  "largeurs": [
+   280,
+   543
+  ]
+ },
+ "tajine_aubergine": {
+  "w": 460,
+  "h": 284,
+  "largeurs": [
+   280,
+   460
+  ]
+ },
+ "tarte": {
+  "w": 514,
+  "h": 343,
+  "largeurs": [
+   280,
+   514
+  ]
+ }
+}
