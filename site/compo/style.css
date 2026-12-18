@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
 .j-num{margin-top:.25rem;font:900 clamp(1.35rem,6.4vw,2.3rem)/.9 var(--titre);color:var(--maillot);letter-spacing:-.01em;text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}
 .j-num small{font-size:.55em;margin-left:.06em}
 .j-nom{margin-top:.15rem;font:800 clamp(.78rem,3.2vw,1rem)/1.05 var(--titre);text-transform:uppercase;letter-spacing:.05em;color:var(--craie);text-shadow:0 1px 3px #000;text-align:center}
-.terrain-astuce{position:absolute;right:.7rem;top:.5rem;font:700 .74rem/1 var(--texte);color:var(--craie-2);opacity:.85}
+.terrain-astuce{position:absolute;left:.7rem;bottom:.5rem;max-width:30%;line-height:1.2!important;font:700 .74rem/1 var(--texte);color:var(--craie-2);opacity:.85}
 
 .bandeau{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;margin:-.7rem .6rem 0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
 .bandeau-1{background:var(--maillot);color:var(--encre);padding:.42rem 1.4rem .32rem .8rem;font:900 clamp(1.5rem,7.4vw,2.6rem)/1 var(--titre);text-transform:uppercase;letter-spacing:.01em;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
@@ -204,6 +204,7 @@ button{font:inherit;color:inherit}
 .formules .maillot text{font-size:28px}
 .formules b{display:block;font:900 1.4rem/1 var(--titre);text-transform:uppercase}
 .formules span{color:var(--encre-2)}
+.feuille{--rouge:#BF1E16}
 .feuille .ac{color:var(--encre)}
 .feuille .ac b,.fiche .ac b{display:inline;font:800 .85rem/1 var(--titre);letter-spacing:.05em;text-transform:uppercase;margin:0 .25rem 0 0;color:inherit}
 .feuille .btn-appel{max-width:560px}
@@ -309,3 +310,5 @@ button{font:inherit;color:inherit}
   .ligne-orient .effectif{margin-top:1rem}
   .formules{grid-template-columns:1fr 1fr;column-gap:2rem}
 }
+.fiche-visuel .j-img{height:100%;width:auto;flex:1}
+.fiche-visuel .j-img::after{display:none}

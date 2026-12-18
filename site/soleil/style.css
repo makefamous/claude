@@ -54,7 +54,7 @@ button{font:inherit}
 .haut[data-phase="matin"]{--c1:#FFCF8A;--c2:#FFE2B3;--c3:#FFF1D9;--encre:#26120A;--soleil:#FFF6D6;--bande:#C42A12}
 .haut[data-phase="midi"]{--c1:#FFB000;--c2:#FFC52E;--c3:#FFE08A;--encre:#26120A;--soleil:#FFFBEA;--bande:#C42A12}
 .haut[data-phase="aprem"]{--c1:#F08A1C;--c2:#FFAE45;--c3:#FFD48A;--encre:#26120A;--soleil:#FFF0C2;--bande:#A8220E}
-.haut[data-phase="soir"]{--c1:#5A1104;--c2:#A3220D;--c3:#D8461C;--encre:#FFF1D6;--soleil:#FFD166;--bande:#FFC21A}
+.haut[data-phase="soir"]{--c1:#5A1104;--c2:#A3220D;--c3:#C23A16;--encre:#FFF1D6;--soleil:#FFD166;--bande:#FFC21A}
 .haut[data-phase="crepuscule"]{--c1:#1E0B05;--c2:#4A160A;--c3:#8E2A10;--encre:#FFF1D6;--soleil:#FF9B3D;--bande:#FFC21A}
 .haut[data-phase="nuit"]{--c1:#0B0604;--c2:#170B06;--c3:#2E160B;--encre:#FFE7A3;--soleil:#FFC21A;--bande:#FFC21A}
 .haut[data-phase="nuit"]::before{content:"";position:absolute;inset:0 0 40% 0;z-index:-1;opacity:.7;
@@ -320,12 +320,13 @@ button{font:inherit}
   .nav-haut{display:flex;gap:.3rem;margin-left:1.4rem}
   .nav-haut a{padding:.55rem .9rem;border-radius:999px;text-decoration:none;font:700 1rem/1 var(--titre);font-stretch:88%}
   .nav-haut a:hover{background:color-mix(in srgb,var(--encre) 12%,transparent)}
-  .ciel{margin-top:-2.2rem}
-  .ph-tacos{width:260px;margin-right:-10px}
-  .ph-pizza{width:210px;margin-right:6px}
-  .ph-pizza .ph-img{margin-bottom:-56px}
-  .ph-burger{width:200px;margin-right:6px}
-  .ph-tenders{width:180px}
+  .ciel{margin-top:-3.4rem;max-width:600px}
+  .ph-tacos{width:250px;margin-right:12px}
+  .ph-pizza{width:190px;margin-right:16px}
+  .ph-pizza .ph-img{margin-bottom:-34px}
+  .ph-nom,.ph-prix{position:relative;z-index:2}
+  .ph-burger{width:190px;margin-right:12px}
+  .ph-tenders{width:170px}
   .ph-nom{font-size:1.1rem}.ph-prix{font-size:1.35rem}
   .horizon::before{border-radius:50% 50% 0 0/80px 80px 0 0;top:60%}
   .sol-actions{padding:1.4rem var(--pad) 2.2rem}
@@ -338,7 +339,8 @@ button{font:inherit}
   .btn-ue,.btn-dv{min-height:62px;padding:.5rem 1.6rem}
   .barre-bas{display:none}
   .pied{padding-bottom:2.4rem}
-  .cat-photo{right:0;top:-2.6rem}
+  .cat-photo{right:0;top:-2.6rem;width:200px}
+  .cat-tacos .cat-photo{right:auto;left:min(560px,42vw);top:-1.6rem}
   .cat-tacos{display:grid;grid-template-columns:1.1fr 1fr;gap:0 3rem;align-items:start}
   .cat-tacos .cat-tete{grid-column:1/-1}
   .cat-tacos .compo{margin-top:0}
@@ -349,6 +351,9 @@ button{font:inherit}
   .affiche{grid-template-columns:1fr 1fr;align-items:start;gap:2rem 3rem}
   .affiche-img{grid-column:2;grid-row:2;margin-top:-2rem}
 }
-@media (min-width:1300px){
-  .ciel{max-width:900px}
+@media (min-width:1300px) and (min-height:980px){
+  .ciel{max-width:720px}
 }
+/* Après la fermeture, le soleil devient une lune sur la même course */
+.haut[data-phase="nuit"] .soleil-disque{fill:#FFE7A3;stroke:#FFE7A3;stroke-width:1;r:11px}
+.haut[data-phase="nuit"] .soleil-pos > circle:first-child{opacity:.35}
